@@ -1,0 +1,37 @@
+#!/bin/bash
+
+# Input validation
+if [ $# -eq 0 ]
+then
+    echo "Error: You must provide a path (file or directory)."
+    exit 1
+fi
+
+target="$1"
+
+# Check if path exists
+if [ ! -e "$target" ]
+then
+    echo "Sorry, the given path does not exist."
+    exit 1
+fi
+
+# If it's a file
+if [ -f "$target" ]
+then
+    if [ -w "$target" ]
+    then
+        echo "File found and writable."
+    else
+        echo "File exists but is not writable."
+    fi
+
+# If it's a directory
+elif [ -d "$target" ]
+then
+    echo "This is a valid directory path."
+
+# Other types (symlink, socket, etc.)
+else
+    echo "Path exists but is not a standard file or directory."
+fi
